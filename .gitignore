@@ -1,0 +1,24 @@
+# Virtual environment
+.venv/
+venv/
+
+# Secret API keys and local Streamlit secrets
+.env
+.streamlit/secrets.toml
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Raw Kaggle dataset files (kept locally, documented in README)
+data/*.csv
+
+# Local analysis history and logs
+data/analysis_history.json
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

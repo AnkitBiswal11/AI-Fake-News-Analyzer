@@ -1,0 +1,265 @@
+{
+  "trained_at_utc": "2026-12-29T20:56:46.915998+00:00",
+  "sklearn_version": "1.10.0",
+  "label_map": {
+    "0": "Fake",
+    "1": "Real"
+  },
+  "dataset_summary": {
+    "name": "ISOT Fake and Real News Dataset (cleaned)",
+    "date_range": "March 2015 - February 2018",
+    "total_cleaned_rows": 38208,
+    "fake_rows": 17287,
+    "real_rows": 20921,
+    "train_rows": 30566,
+    "test_rows": 7642,
+    "tfidf_vocab_size": 50000,
+    "limitations": "Trained on 2015-2018 political news (Real articles mainly from Reuters wire reporting, Fake articles from PolitiFact/Wikipedia-flagged sites). High test metrics partly reflect writing-style differences and do not guarantee real-world fact-checking accuracy."
+  },
+  "best_model_key": "passive_aggressive",
+  "best_model_name": "Passive Aggressive (SGD PA-I)",
+  "models": {
+    "logistic_regression": {
+      "display_name": "Logistic Regression",
+      "has_predict_proba": true,
+      "score_type": "probability",
+      "cv_macro_f1_mean": 0.9831,
+      "cv_macro_f1_std": 0.0007,
+      "accuracy": 0.9865,
+      "precision_macro": 0.987,
+      "recall_macro": 0.9859,
+      "f1_macro": 0.9864,
+      "roc_auc": 0.9987,
+      "per_class": {
+        "fake": {
+          "precision": 0.9912,
+          "recall": 0.9789,
+          "f1": 0.985
+        },
+        "real": {
+          "precision": 0.9827,
+          "recall": 0.9928,
+          "f1": 0.9878
+        }
+      },
+      "confusion_matrix": [
+        [
+          3385,
+          73
+        ],
+        [
+          30,
+          4154
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "Fake",
+        "Real"
+      ]
+    },
+    "passive_aggressive": {
+      "display_name": "Passive Aggressive (SGD PA-I)",
+      "has_predict_proba": false,
+      "score_type": "decision_margin",
+      "cv_macro_f1_mean": 0.991,
+      "cv_macro_f1_std": 0.0003,
+      "accuracy": 0.9923,
+      "precision_macro": 0.9925,
+      "recall_macro": 0.992,
+      "f1_macro": 0.9922,
+      "roc_auc": 0.9994,
+      "per_class": {
+        "fake": {
+          "precision": 0.9942,
+          "recall": 0.9887,
+          "f1": 0.9914
+        },
+        "real": {
+          "precision": 0.9907,
+          "recall": 0.9952,
+          "f1": 0.993
+        }
+      },
+      "confusion_matrix": [
+        [
+          3419,
+          39
+        ],
+        [
+          20,
+          4164
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "Fake",
+        "Real"
+      ]
+    }
+  },
+  "logistic_regression_top_terms": {
+    "fake_indicators": [
+      {
+        "term": "video",
+        "weight": -10.883
+      },
+      {
+        "term": "image",
+        "weight": -7.183
+      },
+      {
+        "term": "just",
+        "weight": -7.1474
+      },
+      {
+        "term": "featured image",
+        "weight": -7.0291
+      },
+      {
+        "term": "featured",
+        "weight": -6.9797
+      },
+      {
+        "term": "read",
+        "weight": -6.7465
+      },
+      {
+        "term": "gop",
+        "weight": -5.9082
+      },
+      {
+        "term": "president trump",
+        "weight": -5.7289
+      },
+      {
+        "term": "obama",
+        "weight": -5.5104
+      },
+      {
+        "term": "watch",
+        "weight": -5.4045
+      },
+      {
+        "term": "america",
+        "weight": -5.0757
+      },
+      {
+        "term": "getty",
+        "weight": -5.0091
+      },
+      {
+        "term": "getty images",
+        "weight": -4.823
+      },
+      {
+        "term": "hillary",
+        "weight": -4.7874
+      },
+      {
+        "term": "breaking",
+        "weight": -4.4366
+      },
+      {
+        "term": "images",
+        "weight": -4.3014
+      },
+      {
+        "term": "like",
+        "weight": -4.0361
+      },
+      {
+        "term": "president obama",
+        "weight": -4.0158
+      },
+      {
+        "term": "mr",
+        "weight": -4.0138
+      },
+      {
+        "term": "didn",
+        "weight": -3.6056
+      }
+    ],
+    "real_indicators": [
+      {
+        "term": "said",
+        "weight": 13.6858
+      },
+      {
+        "term": "president donald",
+        "weight": 6.3598
+      },
+      {
+        "term": "wednesday",
+        "weight": 5.4429
+      },
+      {
+        "term": "tuesday",
+        "weight": 5.0951
+      },
+      {
+        "term": "thursday",
+        "weight": 5.0884
+      },
+      {
+        "term": "friday",
+        "weight": 4.4726
+      },
+      {
+        "term": "republican",
+        "weight": 4.3502
+      },
+      {
+        "term": "monday",
+        "weight": 4.1261
+      },
+      {
+        "term": "nov",
+        "weight": 3.9696
+      },
+      {
+        "term": "minister",
+        "weight": 3.9389
+      },
+      {
+        "term": "said statement",
+        "weight": 3.8077
+      },
+      {
+        "term": "spokesman",
+        "weight": 3.4138
+      },
+      {
+        "term": "president barack",
+        "weight": 3.3566
+      },
+      {
+        "term": "democratic",
+        "weight": 3.3347
+      },
+      {
+        "term": "presidential",
+        "weight": 3.0749
+      },
+      {
+        "term": "reporters",
+        "weight": 3.0429
+      },
+      {
+        "term": "trump said",
+        "weight": 2.9105
+      },
+      {
+        "term": "told",
+        "weight": 2.8884
+      },
+      {
+        "term": "told reporters",
+        "weight": 2.8311
+      },
+      {
+        "term": "percent",
+        "weight": 2.8229
+      }
+    ]
+  }
+}
