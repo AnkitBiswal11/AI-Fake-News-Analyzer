@@ -1,9 +1,10 @@
 <div align="center">
 
-<img src="./docs/banner.svg" alt="AI Fake News & Misinformation Analyzer Banner" width="100%" />
+<img src="./docs/banner.svg" alt="AI Fake News &amp; Misinformation Analyzer Banner" width="100%" />
 
 <br />
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Streamlit_App-10B981?style=for-the-badge&logo=streamlit&logoColor=white)](https://ai-fake-news-analyzer.streamlit.app/)
 [![Python](https://img.shields.io/badge/Python-3.12-3B82F6?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.10.0-F59E0B?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Dark_UI-E06363?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
@@ -16,6 +17,7 @@
 **Checks an article's writing style with leak-audited ML classifiers, then runs an independent Gemini AI critique — surfacing uncertainty and claims worth verifying instead of pretending to fact-check.**
 
 <p>
+  <a href="https://ai-fake-news-analyzer.streamlit.app/"><b>Live Demo</b></a> •
   <a href="#architecture"><b>Architecture</b></a> •
   <a href="#features"><b>Features</b></a> •
   <a href="#data-audit--split"><b>Data Audit</b></a> •
@@ -90,7 +92,7 @@ pie showData
 ```
 
 > [!IMPORTANT]
-> **Leakage removed during audit:** `subject` (zero overlap between classes) and `date` were dropped completely; **5,628** duplicate texts were removed; and all `Reuters` datelines/mentions (**21,106** in the first 60 characters of `True.csv`) were stripped down to **0**.
+> **Leakage removed during audit:** `subject` (no overlap between classes) and `date` were dropped completely; **5,628** duplicate texts were removed; and `Reuters` datelines/mentions (**21,106** in the first 60 characters of `True.csv`) were stripped down to **0**.
 
 ---
 
@@ -157,6 +159,8 @@ Run `python src/run_tests.py --live` (or drop `--live` for offline-only checks w
 
 ## Quick Start
 
+Try the hosted version right away at **[ai-fake-news-analyzer.streamlit.app](https://ai-fake-news-analyzer.streamlit.app/)**, or run it locally:
+
 ```powershell
 git clone [https://github.com/AnkitBiswal11/AI-Fake-News-Analyzer.git](https://github.com/AnkitBiswal11/AI-Fake-News-Analyzer.git)
 cd AI-Fake-News-Analyzer
@@ -182,11 +186,18 @@ python src/train_model.py
 
 </details>
 
-Create a `.env` file in the root folder to enable Gemini reviews (optional):
+Create a `.env` file in the root folder to enable Gemini reviews (optional — the app still runs in ML-only mode without one):
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+For **Streamlit Community Cloud** deployments, add the same keys under **Settings → Secrets** in TOML format:
+
+```toml
+GEMINI_API_KEY = "your_gemini_api_key_here"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 ```
 
 ---
@@ -210,7 +221,8 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 │   ├── explore_data.py        # Raw dataset leakage audit
 │   ├── train_model.py         # Leak-free 5-fold CV training script
 │   └── run_tests.py           # 16-case verification suite
-└── requirements.txt           # Pinned scikit-learn==1.10.0 & dependencies
+├── requirements.txt           # Pinned scikit-learn==1.10.0 & dependencies
+└── README.md
 ```
 
 ---
@@ -218,7 +230,7 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 ## Disclaimer
 
 > [!WARNING]
-> **This app is NOT a definitive fact-checker.** ML predictions reflect **2015–2018 political writing styles** (news-wire reporting vs. blog posts) and generally will not generalize identically to newer or non-political articles. Gemini reviews the text without live web search, and local `data/analysis_history.json` storage on cloud containers usually resets on restart. Always verify important claims with primary sources.
+> **This app is NOT a definitive fact-checker.** ML predictions reflect **2015–2018 political writing styles** (news-wire reporting vs. blog posts) and typically do not generalize identically to newer or non-political articles. Gemini reviews the text without live web search, and local `data/analysis_history.json` storage on cloud containers usually resets on restart. Always verify important claims with primary sources.
 
 ---
 
@@ -226,6 +238,6 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 
 Built by **Ankit Biswal** • [@AnkitBiswal11](https://github.com/AnkitBiswal11)
 
-<sub>Dataset: <a href="https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset">ISOT Fake and Real News</a> • AI Reviews: <a href="https://ai.google.dev/">Google Gemini API</a></sub>
+<sub><a href="https://ai-fake-news-analyzer.streamlit.app/">Live App</a> • Dataset: <a href="https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset">ISOT Fake and Real News</a> • AI Reviews: <a href="https://ai.google.dev/">Google Gemini API</a></sub>
 
 </div>
